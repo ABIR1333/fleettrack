@@ -1,3 +1,4 @@
+
 name: CI
 
 on:
@@ -13,11 +14,10 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Installer Java 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
-          cache: maven
 
       # CI de démarrage : compile et teste dès qu'un pom.xml racine existe.
       # E4 complétera avec JaCoCo (>= 60 %), SonarCloud, OWASP Dependency-Check
