@@ -1,0 +1,33 @@
+# Secrets — jamais dans Git (S-16)
+.env
+*.env
+!.env.example
+
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+*.ear
+.mvn/wrapper/maven-wrapper.jar
+hs_err_pid*
+
+# IDE
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+.vscode/
+*.swp
+
+# Système
+.DS_Store
+Thumbs.db
+
+# Docker / données locales
+docker/volumes/
+data/
+
+# Fichiers téléversés par l'application (documents F-04, preuves de livraison)
+uploads/

@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [develop]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      # CI de démarrage : compile et teste dès qu'un pom.xml racine existe.
+      # E4 complétera avec JaCoCo (>= 60 %), SonarCloud, OWASP Dependency-Check
+      # et Trivy, comme demandé dans le cahier des charges (section 9.2).
+      - name: Compilation et tests Maven
+        run: |
+          if [ -f pom.xml ]; then
+            mvn -B verify
+          else
+            echo "Pas encore de pom.xml racine : rien à compiler pour le moment."
+          fi
